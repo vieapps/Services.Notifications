@@ -56,7 +56,7 @@ namespace net.vieapps.Services.Notifications
 		{
 			var stopwatch = Stopwatch.StartNew();
 			this.Statistics.RpcEntered();
-			this.WriteLogs(requestInfo, $"Begin request ({requestInfo.Verb} {requestInfo.GetURI()})");
+			this.WriteServiceLog(requestInfo, $"Begin request ({requestInfo.Verb} {requestInfo.GetURI()})");
 			using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, this.CancellationTokenSource.Token);
 			try
 			{
@@ -79,9 +79,9 @@ namespace net.vieapps.Services.Notifications
 						throw new MethodNotAllowedException(requestInfo.Verb);
 				}
 				stopwatch.Stop();
-				this.WriteLogs(requestInfo, $"Success response - Execution times: {stopwatch.GetElapsedTimes()}");
+				this.WriteServiceLog(requestInfo, $"Success response - Execution times: {stopwatch.GetElapsedTimes()}");
 				if (this.IsDebugResultsEnabled)
-					this.WriteLogs(requestInfo, $"- Request: {requestInfo.ToString(this.JsonFormat)}" + "\r\n" + $"- Response: {json?.ToString(this.JsonFormat)}");
+					this.WriteServiceLog(requestInfo, $"- Request: {requestInfo.ToString(this.JsonFormat)}" + "\r\n" + $"- Response: {json?.AsString(this.JsonFormat)}");
 				return json;
 			}
 			catch (Exception ex)
